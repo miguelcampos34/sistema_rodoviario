@@ -1,0 +1,12 @@
+# Regras de negócio (todas validadas no backend)
+- **Gratuidade** (`common/regras.py`, ponto único): idade ≥ 65, idade ≤ 5 ou PCD → valor 0; caso contrário, preço base arredondado a centavos.
+- **CPF** válido (dígitos verificadores) e único entre passageiros e, separadamente, entre funcionários; armazenado só com dígitos.
+- Passageiro exige nome, CPF, telefone e idade (0–120).
+- Valores monetários nunca negativos (salários, verba, preços, valor pago).
+- **Capacidade**: não se vende acima da capacidade; assento único por viagem; passageiro só uma passagem ativa por viagem; capacidade do ônibus não pode ficar abaixo de passagens vendidas.
+- **Motorista**: sem viagens com horários sobrepostos (e o mesmo para o ônibus); CNH D/E exigida; motorista/ônibus inativos não são aceitos.
+- **Tipos**: viagem interestadual usa ônibus interestadual (distância > 0); viagem rodoviária usa ônibus rodoviário e **preço fixo** do ônibus.
+- **Assentos**: `assentos_ocupados`/disponíveis atualizados automaticamente a cada venda, cancelamento ou mudança de estado.
+- **Estados da viagem**: AGENDADA → EM_ANDAMENTO → CONCLUIDA; AGENDADA → CANCELADA. Vender/cancelar passagem e editar só em AGENDADA; cancelar a viagem estorna as passagens.
+- **Finanças**: venda credita a verba; estorno e folha debitam; cada mudança gera `MovimentoFinanceiro` com saldo; verba insuficiente bloqueia a operação; folha não é paga duas vezes na mesma competência.
+- Exclusões protegidas: registros vinculados a viagens/passagens retornam 409.
